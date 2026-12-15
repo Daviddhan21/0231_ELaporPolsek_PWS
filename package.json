@@ -1,0 +1,39 @@
+{
+  "name": "0231_elaporpolsek_pws",
+  "version": "1.0.0",
+  "description": "REST API E-Lapor Polsek Prambanan - Final Project Pengembangan Web Service 2026",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "seed": "node src/database/seeder.js"
+  },
+  "keywords": [
+    "express",
+    "postgresql",
+    "sequelize",
+    "jwt",
+    "swagger",
+    "polsek-prambanan"
+  ],
+  "author": "Rayvanza Davida Ramadhan (20240140231)",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.13.1",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.5",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
