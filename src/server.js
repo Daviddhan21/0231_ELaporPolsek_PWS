@@ -1,8 +1,17 @@
 import dotenv from 'dotenv';
-import sequelize from './config/database.js';
+import { sequelize } from './models/index.js';
 
 dotenv.config();
 
-sequelize.authenticate()
-  .then(() => console.log('SUKSES NYAMBUNG KE SUPABASE!'))
-  .catch((err) => console.error('GAGAL NYAMBUNG:', err));
+const syncDatabase = async () => {
+  try {
+    await sequelize.authenticate();
+    console.log('Connected to Supabase!');
+    await sequelize.sync({ alter: true });
+    console.log('5 TABEL BERHASIL DIBUAT DI SUPABASE!');
+  } catch (err) {
+    console.error('GAGAL SYNC:', err);
+  }
+};
+
+syncDatabase();
