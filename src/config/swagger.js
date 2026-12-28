@@ -9,7 +9,8 @@ const options = {
       description: 'REST API untuk sistem pelaporan masyarakat E-Lapor Polsek Prambanan (Project Akhir PWS - UMY).',
     },
     servers: [
-      { url: 'http://localhost:3000', description: 'Local Development' },
+      { url: 'https://0231-e-lapor-polsek-pws.vercel.app', description: 'Production (Vercel)' },
+      { url: 'http://localhost:5000', description: 'Local Development' },
     ],
     components: {
       securitySchemes: {
