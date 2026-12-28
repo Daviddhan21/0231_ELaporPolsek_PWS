@@ -20,3 +20,11 @@ Backend REST API untuk sistem **E-Lapor Polsek Prambanan** (Project Akhir Mata K
 ### Minggu 2 — Middleware & Autentikasi
 - [x] Implementasi middleware JWT (`authMiddleware.js`), role guard (`roleMiddleware.js`), dan error handler terpusat (`errorHandler.js`)
 - [x] Implementasi fitur Autentikasi (`authController.js` & `authRoutes.js`): Register, Login, Refresh Token, Logout, dan Get Profile (`/me`)
+
+### Minggu 3 — CRUDS, Seeder, Swagger & Deployment
+- [x] CRUDS Category (`categoryController.js` & `categoryRoutes.js`) dengan fitur pencarian (`?search=`)
+- [x] CRUDS Report (`reportController.js` & `reportRoutes.js`) beserta validasi yurisdiksi Haversine (`geoUtils.js`)
+- [x] CRUDS ReportResponse (`responseController.js` & `responseRoutes.js`) untuk tanggapan petugas
+- [x] CRUDS ReportComment (`commentController.js` & `commentRoutes.js`) untuk komentar laporan
+- [x] Seeder data awal (`src/database/seed.js`) dan integrasi Swagger UI (`src/config/swagger.js` di `/api-docs`)
+- [x] Konfigurasi `vercel.json` untuk deployment Vercel
