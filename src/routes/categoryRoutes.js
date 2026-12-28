@@ -1,3 +1,14 @@
+/**
+ * @swagger
+ * /api/categories:
+ *   get:
+ *     summary: Ambil semua kategori laporan (support ?search=)
+ *     tags: [Categories]
+ *     responses:
+ *       200:
+ *         description: Daftar kategori berhasil diambil
+ */
+
 import { Router } from 'express';
 import {
   getAllCategories,
