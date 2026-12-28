@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asisten E-Lapor Polsek Prambanan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-2xl bg-slate-800 rounded-2xl shadow-2xl border border-slate-700 flex flex-col h-[85vh] overflow-hidden">
+    <!-- Header -->
+    <div class="px-5 py-4 bg-slate-900/70 border-b border-slate-700 flex items-center justify-between">
+      <div>
+        <h1 class="font-bold text-lg text-white">Asisten E-Lapor Polsek Prambanan</h1>
+        <p class="text-xs text-emerald-400">● Online — Powered by Groq AI</p>
+      </div>
+      <a href="/api-docs" class="text-xs px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition">
+        API Docs
+      </a>
+    </div>
+
+    <!-- Chat Area -->
+    <div id="chatBox" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <div class="flex justify-start">
+        <div class="max-w-[80%] bg-slate-700 text-slate-100 px-4 py-3 rounded-2xl rounded-tl-sm text-sm leading-relaxed">
+          Halo! Saya Asisten Virtual <b>E-Lapor Polsek Prambanan</b>. Ada yang bisa saya bantu seputar cara membuat laporan, kategori kejadian, atau batas wilayah layanan?
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Prompts -->
+    <div class="px-4 py-2 flex gap-2 overflow-x-auto border-t border-slate-700/60 bg-slate-800/80">
+      <button onclick="sendQuick('Apa saja kategori laporan yang tersedia?')" class="whitespace-nowrap text-xs px-3 py-1.5 rounded-full bg-slate-700 hover:bg-slate-600 transition">Kategori laporan</button>
+      <button onclick="sendQuick('Bagaimana cara membuat laporan baru?')" class="whitespace-nowrap text-xs px-3 py-1.5 rounded-full bg-slate-700 hover:bg-slate-600 transition">Cara melapor</button>
+      <button onclick="sendQuick('Bagaimana aturan batas wilayah Polsek Prambanan?')" class="whitespace-nowrap text-xs px-3 py-1.5 rounded-full bg-slate-700 hover:bg-slate-600 transition">Batas wilayah</button>
+    </div>
+
+    <!-- Input Form -->
+    <form id="chatForm" class="p-4 bg-slate-900/70 border-t border-slate-700 flex gap-2">
+      <input
+        id="userInput"
+        type="text"
+        placeholder="Ketik pertanyaan Anda..."
+        class="flex-1 bg-slate-800 border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500"
+        autocomplete="off"
+        required
+      />
+      <button
+        id="sendBtn"
+        type="submit"
+        class="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-medium text-sm px-5 py-2.5 rounded-xl transition"
+      >
+        Kirim
+      </button>
+    </form>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById('chatBox');
+    const chatForm = document.getElementById('chatForm');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const history = [];
+
+    function appendMessage(role, text) {
+      const wrapper = document.createElement('div');
+      wrapper.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'}`;
+      const bubble = document.createElement('div');
+      bubble.className =
+        role === 'user'
+          ? 'max-w-[80%] bg-blue-600 text-white px-4 py-2.5 rounded-2xl rounded-tr-sm text-sm leading-relaxed whitespace-pre-wrap'
+          : 'max-w-[80%] bg-slate-700 text-slate-100 px-4 py-2.5 rounded-2xl rounded-tl-sm text-sm leading-relaxed whitespace-pre-wrap';
+      bubble.textContent = text;
+      wrapper.appendChild(bubble);
+      chatBox.appendChild(wrapper);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return bubble;
+    }
+
+    async function handleSend(text) {
+      appendMessage('user', text);
+      userInput.value = '';
+      sendBtn.disabled = true;
+
+      const typingBubble = appendMessage('assistant', 'Mengetik...');
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, history }),
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Gagal terhubung ke server.');
+        }
+
+        typingBubble.textContent = data.data.reply;
+        history.push({ role: 'user', content: text });
+        history.push({ role: 'assistant', content: data.data.reply });
+      } catch (err) {
+        typingBubble.textContent = 'Maaf, terjadi gangguan: ' + err.message;
+      } finally {
+        sendBtn.disabled = false;
+        userInput.focus();
+      }
+    }
+
+    function sendQuick(text) {
+      handleSend(text);
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = userInput.value.trim();
+      if (text) handleSend(text);
+    });
+  </script>
+</body>
+</html>

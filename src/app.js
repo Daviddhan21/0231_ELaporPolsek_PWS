@@ -1,5 +1,7 @@
 import express from 'express';
 import cors from 'cors';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import swaggerUi from 'swagger-ui-express';
 import swaggerSpec from './config/swagger.js';
 
@@ -8,7 +10,11 @@ import categoryRoutes from './routes/categoryRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
 import responseRoutes from './routes/responseRoutes.js';
 import commentRoutes from './routes/commentRoutes.js';
+import chatRoutes from './routes/chatRoutes.js';
 import { errorHandler } from './middlewares/errorHandler.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 
@@ -16,12 +22,19 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.use(express.static(path.join(__dirname, '../public')));
+
 app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
     message: 'E-Lapor Polsek Prambanan API is running!',
     docs: '/api-docs',
+    chatbot: '/chat',
   });
+});
+
+app.get('/chat', (req, res) => {
+  res.sendFile(path.join(__dirname, '../public/chat.html'));
 });
 
 const CSS_URL =
@@ -44,6 +57,7 @@ app.use('/api/categories', categoryRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/responses', responseRoutes);
 app.use('/api/comments', commentRoutes);
+app.use('/api/chat', chatRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
