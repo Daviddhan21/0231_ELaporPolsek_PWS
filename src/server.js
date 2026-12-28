@@ -1,17 +1,23 @@
 import dotenv from 'dotenv';
-import { sequelize } from './models/index.js';
-
 dotenv.config();
 
-const syncDatabase = async () => {
+import app from './app.js';
+import { sequelize } from './models/index.js';
+
+const PORT = process.env.PORT || 3000;
+
+const startServer = async () => {
   try {
     await sequelize.authenticate();
     console.log('Connected to Supabase!');
-    await sequelize.sync({ alter: true });
-    console.log('5 TABEL BERHASIL DIBUAT DI SUPABASE!');
+    app.listen(PORT, () => {
+      console.log(`Server running on http://localhost:${PORT}`);
+      console.log(`Swagger Docs: http://localhost:${PORT}/api-docs`);
+    });
   } catch (err) {
-    console.error('GAGAL SYNC:', err);
+    console.error('Failed to connect to database:', err);
+    process.exit(1);
   }
 };
 
-syncDatabase();
+startServer();
